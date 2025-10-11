@@ -9,8 +9,9 @@ function Navbar({ darkMode, toggleDarkMode }) {
         <li><a href="#contact">Contact</a></li>
       </ul>
 
-      <button className="theme-toggle" onClick={toggleDarkMode}>
-        {darkMode ? "☀️ Light" : "🌙 Dark"}
+      <button className="dark-mode-toggle" onClick={toggleDarkMode}>
+  <span className="icon">{darkMode ? "☀️" : "🌙"}</span>
+  <span className="text">{darkMode ? "Light" : "Dark"}</span>
       </button>
     </nav>
   )
