@@ -1,11 +1,14 @@
+import FadeInSection from './FadeInSection';
+
 function Portfolio() {
   const projects = [
-    { title: 'GPA Calculator', desc: 'Python CLI project for GPA calculation.' },
-    { title: 'Library System', desc: 'Java + MySQL book management system.' },
-    { title: 'React Portfolio', desc: 'This portfolio website built with React.' },
+    { title: 'Timetable/Calendar System', desc: 'Python CLI project for timetable management.' },
+    { title: 'Job Application Web Development', desc: 'Full-stack web application for job applications using ASP.NET Core.' },
+    { title: 'Library Management System', desc: 'Java project for managing library operations.' },
   ]
 
   return (
+    <FadeInSection>
     <section id="portfolio" className="fade-in">
       <h2>Portfolio</h2>
       <div className="project-grid">
@@ -17,6 +20,7 @@ function Portfolio() {
         ))}
       </div>
     </section>
+    </FadeInSection>
   )
 }
 
