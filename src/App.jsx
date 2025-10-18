@@ -20,30 +20,40 @@ function App() {
 
 const handleScroll = () => {
   const sections = ['about', 'skills', 'portfolio', 'contact'];
-  const scrollPosition = window.scrollY + window.innerHeight / 2;
+  // 我们的“激活线”，距离屏幕顶部 150px
+  const scrollPosition = window.scrollY + 150; 
+  let foundSection = ''; // 用于临时存储找到的 section
 
+  // 1. 正常循环，找出当前在哪一个 section
   for (const id of sections) {
     const sectionElement = document.getElementById(id);
-
-    // 如果能找到 section 元素...
     if (sectionElement) {
-      // ...就从它开始，找到外面那个负责布局的父容器 div
-      // 这是最关键的修改！
       const layoutContainer = sectionElement.closest('.fade-in-section');
-
       if (layoutContainer) {
-        // 使用这个 div 的位置和高度来进行计算
         const sectionTop = layoutContainer.offsetTop;
         const sectionHeight = layoutContainer.offsetHeight;
 
         if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-          setActiveSection(id);
-          return;
+          foundSection = id;
+          break; // 找到就跳出循环
         }
       }
     }
   }
-  setActiveSection('');
+
+  // 2. 添加特殊规则：检查是否滚动到了页面最底部
+  // (window.innerHeight + window.scrollY) 是当前屏幕底部的位置
+  // document.body.offsetHeight 是整个页面的总高度
+  // 减去 5 是为了处理一些像素计算的微小误差
+  const isAtBottom = window.innerHeight + window.scrollY >= document.body.offsetHeight - 5;
+
+  if (isAtBottom) {
+    // 如果在底部，无论如何都强制激活最后一个 section
+    setActiveSection(sections[sections.length - 1]); // sections[sections.length - 1] 就是 'contact'
+  } else {
+    // 如果不在底部，就使用我们正常循环找到的结果
+    setActiveSection(foundSection);
+  }
 };
 
     window.addEventListener('scroll', handleScroll);
