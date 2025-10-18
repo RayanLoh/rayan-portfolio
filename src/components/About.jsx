@@ -29,7 +29,7 @@ function About() {
         <div className="timeline-item">
           <div className="timeline-dot"></div>
           <div className="timeline-content">
-            <h3>Tunku Abdul Rahman University of Management and Technology</h3>
+            <h3>Tunku Abdul Rahman University of Management and Technology (KL Main Campus)</h3>
             <p>Diploma in Information Technology (2024-2026)</p>
             <p><b>Focus:</b> Software Development, Web Design, Database Systems, Network Administration</p>
 
