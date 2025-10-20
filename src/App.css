@@ -460,7 +460,7 @@ body.dark-mode footer {
 }
 
 .skill-bar {
-  margin: 15px 0;
+  margin: 18px 0;
   text-align: left;
 }
 
@@ -502,11 +502,31 @@ body.dark-mode footer {
   transition: width 1.5s ease;
 }
 
+.skill-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-top: 6px;
+  gap: 10px;
+}
+
 .skill-level {
-  float: right;
   font-size: 13px;
-  margin-top: 4px;
   color: #555;
+  flex-shrink: 0;
+}
+
+.skill-details {
+  font-size: 14px;
+  color: #666;
+  opacity: 0.9;
+  line-height: 1.4;
+  transition: color 0.3s ease;
+  flex: 1;
+}
+
+.skill-bar:hover .skill-details {
+  color: #007bff;
 }
 
 /* 🌙 深色模式 */
@@ -527,6 +547,10 @@ body.dark-mode footer {
   color: #aaa;
 }
 
+.app.dark .skill-details {
+  color: #bbb;
+}
+
 /* 🌙 深色模式下渐变文字修正 */
 .app.dark .skill-name {
   background: linear-gradient(90deg, #c9bbff, #ffbec9);
@@ -534,8 +558,37 @@ body.dark-mode footer {
   background-clip: text;
   -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 0 4px rgba(255,255,255,0.2));
-  mix-blend-mode: normal; /* 不再使用 screen，避免变透明 */
+  mix-blend-mode: normal;
 }
+
+/* 展开详情动画 */
+.skill-details {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  margin-top: 6px;
+  font-size: 14px;
+  color: #666;
+  line-height: 1.5;
+  transition: all 0.35s ease;
+}
+
+.skill-bar.active .skill-details {
+  max-height: 200px; /* 展开最大高度 */
+  opacity: 1;
+  margin-top: 10px;
+  color: #333;
+}
+
+/* 深色模式下 */
+.app.dark .skill-details {
+  color: #bbb;
+}
+
+.app.dark .skill-bar.active .skill-details {
+  color: #eee;
+}
+
 
 /* ============================= */
 /* Project Details Modal */
