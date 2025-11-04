@@ -18,7 +18,7 @@ function Footer() {
         <a href="https://github.com/Rayan-Loh" target="_blank" rel="noopener noreferrer" aria-label="Github">
           <FaGithub />
         </a>
-        <a href="https://www.linkedin.com/in/rayanloveai" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+        <a href="https://linkedin.com/in/rayanloveai" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
           <FaLinkedin />
         </a>
       </div>
