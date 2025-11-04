@@ -1,5 +1,5 @@
 // 导入你需要的图标
-import { FaFacebook, FaInstagram, FaWhatsapp, FaGithub } from 'react-icons/fa';
+import { FaFacebook, FaInstagram, FaWhatsapp, FaGithub, FaLinkedin} from 'react-icons/fa';
 
 function Footer() {
   return (
