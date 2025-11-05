@@ -30,10 +30,10 @@ function Portfolio() {
     },
     {
       title: 'AI Chatbot',
-      desc: 'Conversational AI application using NLP.',
+      desc: 'A conversational AI application.',
       img: '/images/AI_Chatbot.png',
       video: '/videos/AI_Chatbot_Rayan.mp4',
-      details: 'Built an AI chatbot using python language, ollama and react processing to assist users in various tasks.',
+      details: 'A React-based web application demonstrating client-side routing, user authentication, and modular UI components.',
     }
   ]
 
