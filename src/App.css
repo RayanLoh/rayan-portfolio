@@ -703,6 +703,25 @@ body.dark-mode footer {
   color: #fff;
 }
 
+/* 🎬 修正视频显示比例 */
+.project-video {
+  width: 100%;
+  height: auto; /* 自动调整高度 */
+  max-height: 500px; /* 防止太高溢出，可以调 */
+  border-radius: 10px;
+  object-fit: contain; /* 保持完整画面不裁切 */
+  background-color: #000; /* 视频没加载时背景 */
+  display: block;
+  margin: 10px auto;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-video:hover {
+  transform: scale(1.01);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
 /* 深色模式下的模态框样式 */
 .app.dark .image-preview-modal-content {
   background: #252525;
